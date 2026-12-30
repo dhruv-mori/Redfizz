@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coca-Cola Can — Classic Refreshment, Modern Craft</title>
+  <meta name="description" content="A smooth scroll-driven 96-frame cinematic sequence of swirling Coca-Cola followed by craft, packs, nutrition, and store locator." />
+
+  <!-- Fonts for Scroll Stage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Fonts & Icons for Editorial Sections -->
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Custom Design Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#D6001C',
+        'light-primary': '#A80013',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6001C',
+        'light-on-primary-container': '#FFE6E3',
+        'light-secondary': '#AD312D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6C63',
+        'light-on-secondary-container': '#6D0009',
+        'light-tertiary': '#00548F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006DB7',
+        'light-on-tertiary-container': '#E0ECFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#291715',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F4D2CF',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FFE2DE',
+        'light-surface-container-highest': '#FDDBD7',
+        'light-on-surface': '#291715',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5E3F3C',
+        'light-outline': '#926E6B',
+        'light-outline-variant': '#E7BCB8',
+        'light-inverse-surface': '#402B29',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3AC',
+        'dark-on-primary': '#680008',
+        'dark-primary-container': '#D6001C',
+        'dark-on-primary-container': '#FFE6E3',
+        'dark-secondary': '#FFB3AC',
+        'dark-on-secondary': '#680008',
+        'dark-secondary-container': '#8C1719',
+        'dark-on-secondary-container': '#FF9990',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003258',
+        'dark-tertiary-container': '#006DB7',
+        'dark-on-tertiary-container': '#E0ECFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#200F0D',
+        'dark-on-background': '#FDDBD7',
+        'dark-surface': '#200F0D',
+        'dark-surface-dim': '#200F0D',
+        'dark-surface-bright': '#4A3432',
+        'dark-surface-container-lowest': '#1A0A08',
+        'dark-surface-container-low': '#291715',
+        'dark-surface-container': '#2E1B19',
+        'dark-surface-container-high': '#392523',
+        'dark-surface-container-highest': '#452F2D',
+        'dark-on-surface': '#FDDBD7',
+        'dark-surface-variant': '#5E3F3C',
+        'dark-on-surface-variant': '#E7BCB8',
+        'dark-outline': '#AE8884',
+        'dark-outline-variant': '#5E3F3C',
+        'dark-inverse-surface': '#FDDBD7',
+        'dark-inverse-on-surface': '#402B29',
+        'dark-inverse-primary': '#C00018',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+        'headline': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+        'title': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+        'body': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+        'label': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+        'mono': ['"GFS Didot"', 'Didot', '"Bodoni MT"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-brand">Coca-Cola</div>
+      <div class="loader-subtitle">Preparing sequence</div>
+      <div class="loader-track">
+        <div id="loaderBar" class="loader-bar"></div>
+      </div>
+      <div id="loaderPercent" class="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Fixed Liquid Glass Navbar (Always Sticky at Top) -->
+  <header class="liquid-nav-wrap" id="liquidNavWrap">
+    <nav class="liquid-nav" id="liquidNav" aria-label="Primary navigation">
+      <!-- Subtle liquid glass caustic shimmer layer -->
+      <span class="liquid-nav-sheen" aria-hidden="true"></span>
+
+      <!-- Brand Logo -->
+      <a href="#home" class="liquid-brand" data-nav-link="home" aria-label="Coca-Cola — Home">
+        <span class="liquid-brand-text">Coca-Cola</span>
+      </a>
+
+      <!-- Desktop Navigation Links + Sliding Active Pill -->
+      <div class="liquid-links" id="liquidLinks" role="menubar">
+        <span class="nav-active-pill" id="navActivePill" aria-hidden="true">
+          <span class="nav-active-bar"></span>
+        </span>
+        <a href="#home" class="liquid-link is-active" data-nav-link="home" role="menuitem">Home</a>
+        <a href="#about" class="liquid-link" data-nav-link="about" role="menuitem">About</a>
+        <a href="#services" class="liquid-link" data-nav-link="services" role="menuitem">Services</a>
+        <a href="#testimonials" class="liquid-link" data-nav-link="testimonials" role="menuitem">Testimonials</a>
+        <a href="#contact" class="liquid-link" data-nav-link="contact" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Right Action CTA + Mobile Toggle -->
+      <div class="liquid-actions">
+        <a href="#services" class="liquid-cta" data-nav-link="services">
+          <span>Get a Drink</span>
+          <span class="liquid-cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="liquid-menu-btn" id="liquidMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="liquidMobileMenu">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Liquid Glass Dropdown Menu -->
+    <div class="liquid-mobile-menu" id="liquidMobileMenu" aria-hidden="true">
+      <a href="#home" class="liquid-mobile-link is-active" data-nav-link="home">Home</a>
+      <a href="#about" class="liquid-mobile-link" data-nav-link="about">About</a>
+      <a href="#services" class="liquid-mobile-link" data-nav-link="services">Services</a>
+      <a href="#testimonials" class="liquid-mobile-link" data-nav-link="testimonials">Testimonials</a>
+      <a href="#contact" class="liquid-mobile-link" data-nav-link="contact">Contact</a>
+      <a href="#services" class="liquid-mobile-cta" data-nav-link="services">Get a Drink →</a>
+    </div>
+  </header>
+
+  <!-- Scroll-Stage Playback Controls (Preserved Existing Elements) -->
+  <div class="stage-hud" id="topbar">
+    <span class="frame-readout" id="frameReadout" aria-live="off">01 / 96</span>
+    <button type="button" class="pill-btn" id="autoPlayBtn" aria-pressed="false" title="Toggle smooth auto-scroll playback">
+      <span class="btn-dot" aria-hidden="true"></span>
+      <span id="autoPlayLabel">Auto Scroll</span>
+    </button>
+  </div>
+
+  <!-- Side Chapter Navigation Rail (Scroll Stage Only) -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Animation chapters">
+    <button type="button" class="rail-item active" data-target="0" aria-label="Jump to Awaken">
+      <span class="rail-label">Awaken</span>
+      <span class="rail-dot"></span>
+    </button>
+    <button type="button" class="rail-item" data-target="0.33" aria-label="Jump to The Swirl">
+      <span class="rail-label">The Swirl</span>
+      <span class="rail-dot"></span>
+    </button>
+    <button type="button" class="rail-item" data-target="0.62" aria-label="Jump to Rise">
+      <span class="rail-label">Rise</span>
+      <span class="rail-dot"></span>
+    </button>
+    <button type="button" class="rail-item" data-target="1" aria-label="Jump to Reveal">
+      <span class="rail-label">Reveal</span>
+      <span class="rail-dot"></span>
+    </button>
+  </nav>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top">
+    <!-- Home / Hero Scroll Animation Stage -->
+    <section class="scroll-stage nav-section" id="home" data-section="home" aria-label="Liquid swirl animation">
+      <div class="sticky-viewport">
+        <!-- High-DPI Frame Canvas -->
+        <canvas id="frameCanvas" aria-label="Scroll-driven Coca-Cola liquid swirl sequence"></canvas>
+
+        <!-- Subtle Ambient Fizz Canvas -->
+        <canvas id="fizzCanvas" aria-hidden="true"></canvas>
+
+        <!-- Edge Vignette & Soft Scrim for Seamless Contrast -->
+        <div class="vignette" aria-hidden="true"></div>
+
+        <!-- Story Overlay Beats -->
+        <div class="story-layer">
+          <!-- Beat 1: Hero Intro (Frames 1–20) -->
+          <div class="beat beat-hero" data-start="0" data-peak="0.06" data-end="0.21">
+            <h1 class="display-title">
+              Coca-Cola<br /><em>Taste of India</em>
+            </h1>
+            <div class="scroll-cue" aria-hidden="true">
+              <span class="cue-line"></span>
+              <span class="cue-text">Scroll</span>
+            </div>
+          </div>
+
+          <!-- Beat 2: The Swirl (Frames 22–44) -->
+          <div class="beat beat-left" data-start="0.24" data-peak="0.34" data-end="0.46">
+            <p class="eyebrow">01 &nbsp;·&nbsp; Effervescence</p>
+            <h2 class="section-title">
+              Caramel ribbons,<br /><em>alive</em> with fizz.
+            </h2>
+            <p class="body-copy">
+              Golden waves collide around pure crimson light, capturing the exact split second before the pour settles.
+            </p>
+          </div>
+
+          <!-- Beat 3: The Rise (Frames 46–68) -->
+          <div class="beat beat-right" data-start="0.48" data-peak="0.58" data-end="0.71">
+            <p class="eyebrow">02 &nbsp;·&nbsp; Chilled to 3°C</p>
+            <h2 class="section-title">
+              Frost on<br />brushed <em>aluminum</em>.
+            </h2>
+            <p class="body-copy">
+              Thousands of micro-droplets cling to the chilled red surface as the splash crowns overhead.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Sections Added Below Scroll Animation (Navbar & Hero Removed) -->
+    <div class="relative z-10 flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+      <!-- About Section (Taste & Craft Editorial) -->
+      <section id="about" data-section="about" class="nav-section bg-light-surface-container-lowest border-y border-light-outline-variant py-section-sm md:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <div class="lg:col-span-6">
+              <img src="assets/craft-pour.jpg" alt="Effervescent Coca-Cola poured over clear ice in a crystal tumbler" class="w-full h-[420px] object-cover rounded-xl border border-light-outline-variant" />
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                Crafted for Crisp Effervescence
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Every can is sealed at peak carbonation so the moment you pull the tab, bright citrus aromatics and smooth caramel notes rise cleanly to the surface.
+              </p>
+
+              <div class="grid grid-cols-1 gap-gutter-md">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">water_drop</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fine-Bubble Carbonation</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Balanced sparkling pressure engineered for a sharp, refreshing bite that holds over ice.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">ac_unit</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rapid-Chill Aluminum</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lightweight slim-wall aluminum cools down 35% faster in the fridge and blocks all UV light.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">recycling</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Infinitely Recyclable</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Closed-loop aluminum can return to shelf in as little as 60 days without losing quality.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section (Pack Selection & Ordering) -->
+      <section id="services" data-section="services" class="nav-section max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Choose Your Chilled Pack
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Stock your fridge or host with confidence. Delivered cold-chain ready in recyclable outer cartons.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex lg:justify-end">
+            <div id="bag-feedback" hidden class="rounded-full bg-light-surface-container border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">check_circle</span>
+              <span id="bag-feedback-text" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Added to bag</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Banner -->
+        <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="assets/packs-banner.jpg?v=2" alt="Coca-Cola Zero Sugar, Cherry, and Vanilla slim cans arranged on a clean architectural plinth" class="w-full h-[320px] md:h-[400px] object-cover object-[50%_58%]" />
+        </div>
+
+        <!-- 3-Column Equal-Height Pack Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- 6-Pack -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">6-Pack Starter</h3>
+                  <p class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">6 × 330 ml · $8.50</p>
+                </div>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Compact six-can carrier ideal for weeknight dinners and solo fridge shelves.
+              </p>
+            </div>
+            <footer>
+              <button data-pack-btn data-pack-name="6-Pack Starter" data-pack-price="8.50" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Add 6-Pack · $8.50</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 12-Pack (Featured) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">12-Pack Fridge Box</h3>
+                  <p class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">12 × 330 ml · $14.90</p>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Most Popular</span>
+                </span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Dispenser-style carton that slides straight into your refrigerator for effortless chilled grabs.
+              </p>
+            </div>
+            <footer>
+              <button data-pack-btn data-pack-name="12-Pack Fridge Box" data-pack-price="14.90" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Add 12-Pack · $14.90</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 24-Pack -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">24-Pack Host Case</h3>
+                  <p class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">24 × 330 ml · $26.80</p>
+                </div>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Full-case value for weekend gatherings, studio pantries, and ice-bucket service.
+              </p>
+            </div>
+            <footer>
+              <button data-pack-btn data-pack-name="24-Pack Host Case" data-pack-price="26.80" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Add 24-Pack · $26.80</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Nutrition & Ingredients Section -->
+      <section id="nutrition" class="bg-light-surface-container-lowest border-y border-light-outline-variant py-section-sm md:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                Transparent Ingredients &amp; Nutrition
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Simple, time-tested ingredients: carbonated water, pure cane sugar, caramel color, phosphoric acid, natural flavors, and caffeine.
+              </p>
+
+              <!-- Clean Editorial Nutrition Table -->
+              <div class="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nutrition Facts</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Per 330 ml Can</span>
+                </div>
+                <dl class="divide-y divide-light-outline-variant">
+                  <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <dt class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Energy</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">139 kcal / 581 kJ</dd>
+                  </div>
+                  <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <dt class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Total Sugars</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">35.0 g</dd>
+                  </div>
+                  <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <dt class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Total Fat</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.0 g</dd>
+                  </div>
+                  <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <dt class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sodium</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.0 g</dd>
+                  </div>
+                  <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <dt class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Caffeine</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">32 mg</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <img src="assets/nutrition-ice.jpg?v=2" alt="Coca-Cola Original, Zero Sugar, Cherry, Vanilla, and Lemon Lime cans chilling in clear ice inside a stainless bucket" class="w-full h-[440px] object-cover rounded-xl border border-light-outline-variant" />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section id="testimonials" data-section="testimonials" class="nav-section bg-light-surface py-section-sm md:py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Community Voices</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Loved Across India, Sip by Sip
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              What hosts, designers, and everyday Coca-Cola fans say about the chilled 330 ml slim can lineup.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm text-light-primary tracking-widest" aria-label="5 out of 5 stars">★★★★★</span>
+                <p class="font-body text-body-md text-light-on-surface leading-relaxed">
+                  “Crack one open straight from the fridge at 3°C and the fizz is genuinely unmatched. Our go-to case for every dinner party in Mumbai.”
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface">Rohan Mehta</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Mumbai · 12-Pack</span>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm text-light-primary tracking-widest" aria-label="5 out of 5 stars">★★★★★</span>
+                <p class="font-body text-body-md text-light-on-surface leading-relaxed">
+                  “The Cherry and Vanilla cans stay razor crisp over clear ice. Even the aluminum finish looks like a centerpiece on our weekend table.”
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface">Ananya Sharma</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Bengaluru · 24-Pack</span>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm text-light-primary tracking-widest" aria-label="5 out of 5 stars">★★★★★</span>
+                <p class="font-body text-body-md text-light-on-surface leading-relaxed">
+                  “Zero Sugar keeps all the bright caramel spice without the heaviness. Our studio fridge is never without a chilled dispenser carton.”
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface">Kabir Nair</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">New Delhi · 12-Pack</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section (Store Finder & Updates Band) -->
+      <section id="contact" data-section="contact" class="nav-section bg-light-surface-container-low py-section-sm md:py-section-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl md:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Find Chilled Stock Near You
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                Enter your city or postal code to check nearby grocers, bottle shops, and chilled-delivery partners.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <form id="store-finder-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+                <label for="postal-input" class="sr-only">City or postal code</label>
+                <input id="postal-input" type="text" placeholder="Enter city or ZIP (e.g. 94107)" class="flex-1 rounded-full border border-light-outline bg-light-surface px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" />
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-lg">Check Stock</span>
+                </button>
+              </form>
+              <p id="store-finder-result" hidden class="font-label text-label-sm text-light-primary px-gutter-sm" data-design-text-token="label-sm"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Editorial Footer -->
+      <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-section-sm">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+            <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-display text-headline-md text-light-on-surface" data-design-text-token="headline-md">Coca-Cola Can</span>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                The 330 ml crimson slim can—crafted for crisp carbonation, timeless refreshment, and 100% aluminum recyclability.
+              </p>
+            </div>
+            <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Product</span>
+                <a href="#about" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-nav-link="about" data-design-text-token="body-md">About &amp; Craft</a>
+                <a href="#services" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-nav-link="services" data-design-text-token="body-md">Chilled Packs</a>
+                <a href="#nutrition" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-design-text-token="body-md">Nutrition Facts</a>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Explore</span>
+                <a href="#testimonials" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-nav-link="testimonials" data-design-text-token="body-md">Testimonials</a>
+                <a href="#contact" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-nav-link="contact" data-design-text-token="body-md">Contact &amp; Stores</a>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sustainability</span>
+                <a href="#about" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-nav-link="about" data-design-text-token="body-md">60-Day Recycling</a>
+                <a href="#nutrition" class="font-body text-body-md text-light-on-surface hover:text-light-primary" data-design-text-token="body-md">Ingredients</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">© 2026 Coca-Cola Can Showcase. Serve chilled at 3°C.</span>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">330 ml · Aluminum</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="app.js?v=3"></script>
+  <script>
+    (function () {
+      let bagCount = 0;
+      const badge = document.getElementById('bag-count-badge');
+      const countText = document.getElementById('bag-count-text');
+      const feedback = document.getElementById('bag-feedback');
+      const feedbackText = document.getElementById('bag-feedback-text');
+
+      document.querySelectorAll('[data-pack-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          if (countText && badge) {
+            countText.textContent = String(bagCount);
+            badge.hidden = false;
+          }
+          if (feedback && feedbackText) {
+            const name = btn.getAttribute('data-pack-name') || 'Pack';
+            feedbackText.textContent = name + ' added (' + bagCount + ' in bag)';
+            feedback.hidden = false;
+          }
+        });
+      });
+
+      const storeForm = document.getElementById('store-finder-form');
+      const postalInput = document.getElementById('postal-input');
+      const storeResult = document.getElementById('store-finder-result');
+      if (storeForm && postalInput && storeResult) {
+        storeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const query = postalInput.value.trim() || 'your area';
+          storeResult.textContent = '14 chilled stockists available near ' + query + ' — ready for pickup or 2-hour delivery.';
+          storeResult.hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

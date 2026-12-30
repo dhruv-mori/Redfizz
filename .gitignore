@@ -1,0 +1,15 @@
+# Vercel
+.vercel
+
+# Logs & temp files
+*.log
+*.tmp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
